@@ -511,9 +511,8 @@ showQuestion();
 }
 function showQuestion() {
 const q = questions[currentQuestion];
-document.getElementById("q-counter").
-innerText = Вопрос ${currentQuestion + 1} из ${questions.length};
-document.getElementById("progress-bar").style.width = ${(currentQuestion / questions.length) * 100}%;
+document.getElementById("q-counter").innerText = "Вопрос " + (currentQuestion + 1) + " из " + questions.length;
+document.getElementById("progress-bar").style.width = ((currentQuestion / questions.length) * 100) + "%";
 document.getElementById("question-text").innerText = q.text;
 document.getElementById("prev-btn").disabled = (currentQuestion === 0);
 document.getElementById("next-btn").disabled = (currentQuestion >= maxReachedQuestion);
@@ -591,7 +590,7 @@ top3.forEach((item, index) => {
 const percent = Math.round((item.score / maxScore) * 100);
 const row = document.createElement("div");
 row.className = "top3-item";
-row.innerHTML = <span>${medals[index]} ${dereTypes[item.key].name}</span> <span class="top3-percent">(${percent}%)</span>;
+row.innerHTML = '<span>' + medals[index] + '' + dereTypes[item.key].name + '</span><span class="top3-percent">(' + '%)</span>';
 listEl.appendChild(row);
 });
 }
