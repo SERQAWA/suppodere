@@ -1,0 +1,585 @@
+* {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: var(--card-bg);
+        max-width: 680px;
+        width: 100%;
+        border-radius: 24px;
+        padding: 32px;
+        box-shadow: 0 12px 35px rgba(138, 75, 130, 0.12);
+        text-align: center;
+    }
+
+    .brand {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+        color: var(--primary);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 12px;
+        color: var(--text-main);
+    }
+
+    p.subtitle {
+        color: var(--text-muted);
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 28px;
+    }
+
+    .btn {
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        padding: 14px 28px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: transform 0.15s, background 0.2s;
+        width: 100%;
+    }
+
+    .btn:hover {
+        background: var(--primary-hover);
+        transform: translateY(-2px);
+    }
+
+    .nav-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        gap: 10px;
+    }
+
+    .nav-arrow {
+        background: #faf6fc;
+        border: 1.5px solid var(--border-light);
+        color: var(--text-main);
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        min-width: 95px;
+    }
+
+    .nav-arrow:hover:not(:disabled) {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: #fff0f6;
+    }
+
+    .nav-arrow:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+
+    .progress-wrap {
+        width: 100%;
+        height: 8px;
+        background: var(--border-light);
+        border-radius: 10px;
+        margin-bottom: 22px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: var(--primary);
+        width: 0%;
+        transition: width 0.3s ease;
+    }
+
+    .question-counter {
+        font-size: 13px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 600;
+    }
+
+    .question-text {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        line-height: 1.4;
+    }
+
+    .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 55vh;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .answer-btn {
+        background: #faf6fc;
+        border: 2px solid var(--border-light);
+        color: var(--text-main);
+        padding: 12px 16px;
+        border-radius: 14px;
+        font-size: 14.5px;
+        line-height: 1.35;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .answer-btn:hover {
+        border-color: var(--primary);
+        background: #fff0f6;
+    }
+
+    .answer-btn.selected {
+        border-color: var(--primary);
+        background: #ffe6f0;
+        font-weight: 600;
+    }
+
+    .result-header {
+        font-size: 15px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+    }
+
+    .main-dere-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 18px;
+    }
+
+    .advice-box {
+        background: #fff5f9;
+        border-left: 4px solid var(--primary);
+        padding: 16px 20px;
+        border-radius: 12px;
+        text-align: left;
+        margin-bottom: 24px;
+    }
+
+    .advice-title {
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--primary);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+    }
+
+    .advice-text {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--text-main);
+        white-space: pre-line;
+    }
+
+    .top3-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        text-align: left;
+    }
+
+    .top3-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .top3-item {
+        background: #faf6fc;
+        padding: 14px 18px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .top3-percent {
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+
+<div id="start-screen">
+    <h1>Какой ты тип дере? 🌸</h1>
+    <p class="subtitle">12 глубоких вопросов и 21 архетип. Отвечай честно, чтобы узнать свой тип дере, получить персональный совет и увидеть топ-3 своих сторон в процентах.</p>
+    <button class="btn" onclick="startQuiz()">Начать тест</button>
+</div>
+
+<div id="quiz-screen" class="hidden">
+    <div class="nav-bar">
+        <button class="nav-arrow" id="prev-btn" onclick="goPrev()">← Назад</button>
+        <div class="question-counter" id="q-counter">Вопрос 1 из 12</div>
+        <button class="nav-arrow" id="next-btn" onclick="goNext()">Вперёд →</button>
+    </div>
+    <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="question-text" id="question-text">Текст вопроса</div>
+    <div class="answers" id="answers-box"></div>
+</div>
+
+<div id="result-screen" class="hidden">
+    <div class="result-header">Ваш тип дере:</div>
+    <div class="main-dere-title" id="main-dere">Цундере</div>
+
+    <div class="advice-box">
+        <div class="advice-title">Совет под ваш тип дере:</div>
+        <div class="advice-text" id="dere-advice">Здесь будет ваш личный совет...</div>
+    </div>
+
+    <div class="top3-title">Ваш топ 3 типов дере:</div>
+    <div class="top3-list" id="top3-list"></div>
+
+    <button class="btn" onclick="restartQuiz()">Пройти ещё раз</button>
+  <script>
+    const dereTypes = {
+        tsundere:     { name: "Цундере",      advice: "Не будь слишком груба с объектом любви, он может обидеться или подумать, что ты его не любишь!" },
+        yandere:      { name: "Яндере",       advice: "Старайся не говорить ничего пугающего, научись манипулировать, так будет легче. Никогда не пытайся устранять конкурентов радиканальными методами, если не умеешь заметать следы!" },
+        haragurodere: { name: "Харагуродере", advice: "Никогда не говори о себе чего-то лишнего даже самому лучшему другу, не делай ошибок.." },
+        kuudere:      { name: "Кудере",       advice: "Если любишь человека, постарайся хоть как-то быть к нему мягче, он может подумать, что ты не любишь его" },
+        dandere:      { name: "Дандере",      advice: "Думаю, тебе не чего советовать..." },
+        deredere:     { name: "Дередере",     advice: "У тебя все отлично! Но рекомендую не быть сильно доверчивой..." },
+        shundere:     { name: "Шундере",      advice: "Пробуй смотреть на ситуации со стороны, прежде чем винить себя." },
+        kinedere:     { name: "Кинедере",     advice: "Попробуй научиться просматриввть людей насквозь, будет легче." },
+        tsunshun:     { name: "Цуншун",       advice: "Старайся думать, прежде чем делать и говорить" },
+        utsundere:    { name: "Уцундере",     advice: "Не знаю что посоветовать... Ты обязателбно найдешь или уже нашел своего человека, оглянись вокруг." },
+        yangire:      { name: "Янгире",       advice: "Вылечи бошку пж" },
+        himedere:     { name: "Химедере",     advice: ":)" },
+        oujidere:     { name: "Оджидере",     advice: ":0" },
+        kamidere:     { name: "Камидере",     advice: "Живи своей жизнью" },
+        sadodere:     { name: "Садодере",     advice: "Не задевай сильно совего человека, он может уйти." },
+        masodere:     { name: "Мазодере",     advice: "Кайф, понимаю. Но не позволяй человеку заходить слишком далеко." },
+        bakadere:     { name: "Бакадере",     advice: "Не будь слишком наивным..." },
+        bokudere:     { name: "Бокудере",     advice: "." },
+        nyandere:     { name: "Няндере",      advice: "Старайся больше намекать на тактильность." },
+        hajidere:     { name: "Хаджидере",    advice: "Бро, люди не монстры." },
+        okaasandere:  { name: "Окаасандере",  advice: "Если ты не хочешь, чтобы тебя использовали - следи за этим." }
+    };
+</div>
+};
+const questions = [
+{
+text: "1. Как вы ведете себя рядом с человеком, который вам нравится?",
+answers: [
+{ text: "Ворчу, придираюсь и делаю вид, что он мне совсем не интересен", scores: { tsundere: 4, tsunshun: 1 } },
+{ text: "Отталкиваю грубостью, потому что боюсь, что мне снова разобьют сердце", scores: { kinedere: 4 } },
+{ text: "Слежу за каждым его шагом и открыто ревную ко всем вокруг", scores: { yandere: 4, yangire: 1 } },
+{ text: "Очаровательно улыбаюсь, подстраиваюсь и незаметно направляю его к себе", scores: { haragurodere: 4 } },
+{ text: "Заливаюсь густой краской, запинаюсь и не могу поднять глаз", scores: { hajidere: 4, dandere: 3 } },
+{ text: "Опускаю голову и думаю, что я недостоин(а) даже стоять рядом", scores: { shundere: 4, utsundere: 3 } },
+{ text: "Сохраняю абсолютно спокойное, невозмутимое выражение лица", scores: { kuudere: 4 } },
+{ text: "Сразу обнимаю, улыбаюсь и засыпаю комплиментами", scores: { deredere: 4, nyandere: 3 } },
+{ text: "Начинаю его поддразнивать, чтобы посмотреть, как он смущается", scores: { sadodere: 4, masodere: 2 } },
+{ text: "Жду, когда он начнет ухаживать за мной как за особой королевских кровей", scores: { himedere: 3, oujidere: 3, kamidere: 3 } },
+{ text: "Общаюсь просто, по-дружески и слежу, чтобы он вовремя поел и отдохнул", scores: { bokudere: 3, okaasandere: 3, bakadere: 2 } }
+]
+},
+{
+text: "2. Как вы реагируете, если случайно нагрубили или обидели близкого?",
+answers: [
+{ text: "Сначала наору, а через минуту уйду в угол и буду горько жалеть", scores: { tsunshun: 4 } },
+{ text: "Поникаю, чувствую жуткую вину и долго не могу простить себя", scores: { shundere: 4, utsundere: 3 } },
+{ text: "Сделаю вид, что мне плевать, хотя внутри скребут кошки", scores: { tsundere: 3, kinedere: 4 } },
+{ text: "Спокойно и красиво извинюсь с милой улыбкой, чтобы сохранить контроль и доверие", scores: { haragurodere: 4 } },
+{ text: "Считаю, что он сам виноват и должен первым просить прощения", scores: { himedere: 3, kamidere: 3, oujidere: 3 } },
+{ text: "Меня это даже забавляет — люблю видеть чужие эмоции и слезы", scores: { sadodere: 4 } },
+{ text: "Испугаюсь, раскраснеюсь и начну сбивчиво лепетать извинения", scores: { hajidere: 3, dandere: 3, masodere: 3 } },
+{ text: "Спокойно и сухо скажу «извини», без лишних драм", scores: { kuudere: 4, bokudere: 3 } },
+{ text: "Сразу брошусь обниматься, мириться и угощать вкусняшками", scores: { deredere: 3, okaasandere: 4, nyandere: 3 } },
+{ text: "Пойму, что ляпнул(а) глупость не подумав, и неловко посмеюсь", scores: { bakadere: 4 } },
+{ text: "Если меня довели — даже не пожалею, в гневе я себя не контролирую", scores: { yangire: 4, yandere: 3 } }
+]
+},
+{
+text: "3. Что происходит, когда у вас резко портится настроение?",
+answers: [
+{ text: "У меня срывает крышу: могу накричать, напугать или что-то сломать", scores: { yangire: 4, yandere: 2 } },
+{ text: "Внешне остаюсь абсолютно спокойным и вежливым, но мысленно уже строю план", scores: { haragurodere: 4 } },
+{ text: "Ухожу в глубокую хандру, виню себя во всех бедах и тихо грущу", scores: { shundere: 4, utsundere: 4 } },
+{ text: "Огрызаюсь на всех подряд, чтобы никто не лез в душу со своей жалостью", scores: { kinedere: 4, tsundere: 3 } },
+{ text: "Становлюсь ледяным(ой) и перестаю реагировать на окружающих", scores: { kuudere: 4 } },
+{ text: "Начинаю язвить и специально задевать больные места людей", scores: { sadodere: 4 } },
+{ text: "Сначала вспылю, но тут же расстроюсь, что испортил(а) всем настроение", scores: { tsunshun: 4, okaasandere: 2 } },
+{ text: "Раздражаюсь, что мир вокруг не соответствует моим высоким стандартам", scores: { himedere: 3, oujidere: 3, kamidere: 3 } },
+{ text: "Прячусь ото всех в тихом месте, чтобы никто не видел моих переживаний", scores: { dandere: 3, hajidere: 3 } },
+{ text: "Быстро отвлекаюсь на ерунду или выплескиваю всё в движении", scores: { bakadere: 3, bokudere: 3, masodere: 2 } },
+{ text: "Ищу, к кому бы прижаться, чтобы меня погладили и утешили", scores: { nyandere: 4, deredere: 3 } }
+]
+},
+{
+text: "4. Как вы проявляете заботу о близких людях?",
+answers: [{ text: "Помогаю и бурчу: «Не думай, что я это ради тебя сделал(а)!»", scores: { tsundere: 4 } },
+{ text: "Ворчу, что они вечно влипают в проблемы, но всё равно вытаскиваю их", scores: { kinedere: 4 } },
+{ text: "Слежу, чтобы они поели, надели шапку, выспались и не заболели", scores: { okaasandere: 4 } },
+{ text: "Устраняю любые препятствия на их пути — так, чтобы они даже не догадались", scores: { haragurodere: 4, yandere: 2 } },
+{ text: "Готов(а) яростно сокрушить любого врага или конкурента на их пути", scores: { yandere: 4, yangire: 3 } },
+{ text: "Молча решаю их проблемы без лишних слов и эмоций", scores: { kuudere: 4, bokudere: 3 } },
+{ text: "Окружаю лаской, обнимашками и постоянным теплом", scores: { deredere: 4, nyandere: 3 } },
+{ text: "Помогаю робко, постоянно переживая, не мешаю ли я", scores: { shundere: 3, dandere: 3, hajidere: 3 } },
+{ text: "Покровительственно помогаю свысока, как правитель своим подданным", scores: { himedere: 3, oujidere: 3, kamidere: 3 } },
+{ text: "Стараюсь развеселить нелепыми шутками, даже если получается неуклюже", scores: { bakadere: 4, utsundere: 2 } },
+{ text: "Помогаю через подколы или с радостью выполняю любые их поручения", scores: { sadodere: 3, masodere: 4, tsunshun: 2 } }
+]
+},
+{
+text: "5. Как окружающие обычно описывают ваш характер?",
+answers: [
+{ text: "Колючий и недоверчивый, но если подружиться — верный до конца", scores: { kinedere: 4 } },
+{ text: "Милый, вежливый и дипломатичный — но никто не знает, что у меня на уме", scores: { haragurodere: 4 } },
+{ text: "Вечно грустный, тихий, с опущенными плечами и чувством вины", scores: { shundere: 4, utsundere: 4 } },
+{ text: "Холодный, рассудительный, с непроницаемым каменным лицом", scores: { kuudere: 4 } },
+{ text: "Вспыльчивый(ая): то злится, то грустит, то ворчит", scores: { tsundere: 3, tsunshun: 4, yangire: 3 } },
+{ text: "Очень застенчивый(ая), тихий(ая) и краснеющий(ая) от любого взгляда", scores: { dandere: 4, hajidere: 4 } },
+{ text: "Шумный, наивный и рассеянный весельчак", scores: { bakadere: 4, deredere: 3 } },
+{ text: "Прямой, простой, «свой в доску» без лишних церемоний", scores: { bokudere: 4 } },
+{ text: "Заботливый, домашний и уютный, как старший брат/сестра или котенок", scores: { okaasandere: 4, nyandere: 4 } },
+{ text: "Гордый, властный и знающий себе цену", scores: { himedere: 3, oujidere: 3, kamidere: 3 } },
+{ text: "Интенсивный и страстный: либо любит до безумия, либо играет на нервах", scores: { yandere: 3, sadodere: 3, masodere: 3 } }
+]
+},
+{
+text: "6. Как вы ведете себя в споре или конфликте?",
+answers: [
+{ text: "Сдерживаю эмоции, мягко соглашаюсь или извиняюсь, а потом незаметно вывожу всё в свою пользу", scores: { haragurodere: 4 } },
+{ text: "Давлю интеллектом, статусом и уверенностью в своей непогрешимости", scores: { kamidere: 4, oujidere: 3, himedere: 3 } },
+{ text: "Сразу сдаюсь и извиняюсь, даже если прав(а), лишь бы не злить человека", scores: { shundere: 4, masodere: 3 } },
+{ text: "Закрываюсь и отвечаю грубо: «Думайте что хотите, мне плевать»", scores: { kinedere: 4, kuudere: 3 } },
+{ text: "Спорю до последнего и специально бью по больным местам оппонента", scores: { sadodere: 4, yangire: 3 } },
+{ text: "Краснею, теряю дар речи и не могу выдавить ни одного аргумента", scores: { hajidere: 4, dandere: 3 } },
+{ text: "Кричу, спорю до хрипоты, но в душе уже жалею, что ввязался(ась)", scores: { tsundere: 3, tsunshun: 4 } },
+{ text: "Перевожу всё в шутку или случайно ляпаю полную глупость", scores: { bakadere: 4, bokudere: 3 } },
+{ text: "Стараюсь всех помирить и сгладить углы, чтобы никто не ссорился", scores: { okaasandere: 4, deredere: 3, nyandere: 2 } },
+{ text: "Обижаюсь и ухожу в мрачные мысли о том, что меня никто не понимает", scores: { utsundere: 4 } },
+{ text: "Защищаю интересы любимого человека так яростно, что всем становится страшно", scores: { yandere: 4 } }
+]
+},
+{
+text: "7. Если близкий человек не отвечает на сообщения несколько часов:",
+answers: [
+{ text: "Пишу десятки сообщений и в панике проверяю, с кем он сейчас онлайн", scores: { yandere: 4 } },
+{ text: "Спокойно жду, анализирую ситуацию и при встрече мягко заставлю его почувствовать вину", scores: { haragurodere: 4 } },
+{ text: "Уверен(а), что я надоел(а), сделал(а) что-то плохое и меня бросили", scores: { shundere: 4, utsundere: 4 } },
+{ text: "Думаю: «Ну и ладно, я так и знал(а), что никому нельзя доверять»", scores: { kinedere: 4 } },
+{ text: "Фыркаю и решаю, что теперь сам(а) буду игнорировать его три дня", scores: { tsundere: 3, himedere: 3, oujidere: 3 } },
+{ text: "Спокойно занимаюсь своими делами — мало ли, человек занят", scores: { kuudere: 4, bokudere: 3 } },
+{ text: "Волнуюсь, не проголодался ли он и всё ли у него в порядке со здоровьем", scores: { okaasandere: 4, deredere: 3 } },
+{ text: "Скучаю, сворачиваюсь калачиком и жду, когда меня снова погладят", scores: { nyandere: 4, masodere: 3 } },
+{ text: "Смущаюсь писать первым(ой), чтобы не показаться навязчивым(ой)", scores: { dandere: 3, hajidere: 4 } },
+{ text: "Забываю об этом через пять минут, отвлекшись на что-то другое", scores: { bakadere: 4 } },
+{ text: "Злюсь от неуважения, а потом сам(а) расстраиваюсь из-за своей вспышки", scores: { tsunshun: 3, kamidere: 2, sadodere: 2, yangire: 3 } }
+]
+},
+{
+text: "8. Как вы реагируете на искреннюю похвалу?",
+answers: [
+{ text: "Краснею, злюсь и отрицаю: «Ничего особенного я не сделал(а)!»", scores: { tsundere: 4 } },
+{ text: "Подозрительно щурюсь: «Тебе от меня что-то нужно? Зачем льстишь?»", scores: { kinedere: 4 } },
+{ text: "Скромно и обаятельно улыбаюсь, запоминаю слова и использую симпатию в будущем", scores: { haragurodere: 4 } },
+{ text: "Густо краснею, закрываю лицо руками и пытаюсь убежать", scores: { hajidere: 4 } },
+{ text: "Тихо шепчу «спасибо», думая, что меня просто пожалели", scores: { shundere: 4, utsundere: 3, dandere: 3 } },
+{ text: "Киваю с видом «да, я великолепен(на), продолжайте»", scores: { himedere: 3, oujidere: 3, kamidere: 4 } },
+{ text: "Радуюсь как ребенок и начинаю светиться от счастья", scores: { deredere: 4, bakadere: 3, nyandere: 3 } },
+{ text: "Спокойно киваю: «Благодарю, я просто выполнил(а) свою задачу»", scores: { kuudere: 4, bokudere: 3 } },
+{ text: "Смущенно улыбаюсь и говорю: «Главное, что вам это помогло!»", scores: { okaasandere: 4 } },
+{ text: "Вспоминаю, что до этого наговорил(а) лишнего, и мне становится неловко", scores: { tsunshun: 4 } },
+{ text: "Мне приятнее не похвала, а страсть, контроль или легкая строгость", scores: { yandere: 3, sadodere: 3, masodere: 4, yangire: 2 } }
+]
+},
+{
+text: "9. Какое отношение к себе вы считаете идеальным?",
+answers: [
+{ text: "Чтобы со мной обращались как с королевской особой и исполняли капризы", scores: { himedere: 4, oujidere: 4 } },
+{ text: "Чтобы меня боготворили и признавали мое абсолютное превосходство", scores: { kamidere: 4 } },
+{ text: "Чтобы мне доказали делом, что меня не предадут и не бросят", scores: { kinedere: 4 } },
+{ text: "Чтобы меня постоянно подбадривали и убеждали, что я не обуза", scores: { shundere: 4, utsundere: 3 } },
+{ text: "Чтобы меня гладили по голове, хвалили и дарили домашний уют", scores: { nyandere: 4, deredere: 3 } },
+{ text: "Чтобы меня иногда ставили на место или обращались строго", scores: { masodere: 4 } },
+{ text: "Чтобы уважали мое личное пространство и не давили на эмоции", scores: { kuudere: 3, dandere: 3, hajidere: 3 } },
+{ text: "Чтобы любимый человек полностью доверял мне и не замечал, как я направляю его жизнь", scores: { haragurodere: 4, yandere: 3 } },
+{ text: "Чтобы общались со мной на равных, просто, весело и без пафоса", scores: { bokudere: 4, bakadere: 3, okaasandere: 3 } },
+{ text: "Чтобы принимали мои перепады настроения и не обижались на резкость", scores: { tsundere: 3, tsunshun: 3, sadodere: 3, yangire: 3 } }
+]
+},
+{
+text: "10. Как вы ведете себя в новой незнакомой компании?",
+answers: [
+{ text: "Сижу в самом дальнем углу и надеюсь, что меня вообще не заметят", scores: { dandere: 4, shundere: 3 } },
+{ text: "Держусь отстраненно и настороженно, никого близко не подпуская", scores: { kinedere: 4, kuudere: 3 } },
+{ text: "Надеваю маску идеального, дружелюбного собеседника и изучаю слабости каждого", scores: { haragurodere: 4 } },
+{ text: "Краснею при каждом обращении ко мне и отвечаю шепотом", scores: { hajidere: 4 } },
+{ text: "Быстро нахожу общий язык со всеми на равных, без стеснения", scores: { bokudere: 4 } },
+{ text: "Сразу стараюсь занять место лидера в центре внимания", scores: { himedere: 3, oujidere: 3, kamidere: 3 } },
+{ text: "Всем улыбаюсь, знакомлюсь первым(ой) и заряжаю позитивом", scores: { deredere: 4, bakadere: 3, nyandere: 3 } },
+{ text: "Начинаю за всеми ухаживать: разливать чай, следить, чтобы всем было удобно", scores: { okaasandere: 4 } },
+{ text: "Оцениваю, кого можно подразнить или кто представляет угрозу моим близким", scores: { sadodere: 3, yandere: 3, yangire: 3 } },
+{ text: "Ворчу, что меня вообще сюда вытащили, хотя втайне рад(а)", scores: { tsundere: 4, tsunshun: 3 } },
+{ text: "Тихо грущу в сторонке или жду, пока кто-то более смелый возьмет надо мной шефство", scores: { utsundere: 4, masodere: 3 } }
+]
+},
+{
+text: "11. Ваша реакция, если кто-то случайно толкнул вас на улице:",
+answers: [
+{ text: "«Эй, смотри куда идешь!» — но через секунду уже стыдно за резкость", scores: { tsunshun: 4 } },
+{ text: "Брошу колючий взгляд и буркну что-то грубое, чтобы не подходили", scores: { kinedere: 4, tsundere: 3 } },
+{ text: "Вежливо улыбнусь и сам(а) извинюсь первым(ой), чтобы не привлекать лишнего внимания", scores: { haragurodere: 4 } },
+{ text: "Молча отойду в сторону с каменным лицом", scores: { kuudere: 4 } },
+{ text: "Внутри вспыхивает резкая ярость и желание толкнуть в ответ", scores: { yangire: 4, sadodere: 3 } },
+{ text: "Сам(а) рассыплюсь в извинениях: «Простите, это я стоял(а) на пути!»", scores: { shundere: 4, dandere: 3, masodere: 3 } },
+{ text: "Густо покраснею, пискну «извините» и быстро убегу", scores: { hajidere: 4 } },
+{ text: "Улыбнусь и скажу: «Ничего страшного, вы не ушиблись?»", scores: { deredere: 3, okaasandere: 4, nyandere: 3 } },
+{ text: "Возмущусь: «Как вы смеете так неаккуратно ходить рядом со мной!»", scores: { himedere: 3, oujidere: 3, kamidere: 3 } },
+{ text: "Посмеюсь и скажу: «Бывает, бро, я сам(а) под ноги не смотрю!»", scores: { bokudere: 4, bakadere: 3 } },
+{ text: "Мрачно подумаю, что даже прохожие меня не замечают, или насторожусь", scores: { utsundere: 4, yandere: 2 } }
+]
+},
+{
+text: "12. Что для вас самое главное в жизни и отношениях?",
+answers: [
+{ text: "Доверие и уверенность, что меня не предадут после всего, что я пережил(а)", scores: { kinedere: 4 } },
+{ text: "Полный контроль над ситуацией, умение управлять людьми и добиваться своего без шума", scores: { haragurodere: 4 } },
+{ text: "Чтобы меня не ругали, не бросали и принимали таким(ой), какой(ая) я есть", scores: { shundere: 4, utsundere: 3 } },
+{ text: "Абсолютная преданность и отсутствие тайн друг от друга", scores: { yandere: 4 } },
+{ text: "Искренность, тепло, уют и взаимная забота каждый день", scores: { deredere: 4, okaasandere: 3, nyandere: 3 } },
+{ text: "Уважение к моим границам, спокойствие и тишина", scores: { kuudere: 4, dandere: 3, hajidere: 3 } },
+{ text: "Признание моего величия, статуса и правоты", scores: { himedere: 3, oujidere: 3, kamidere: 3 } },
+{ text: "Свобода, драйв, юмор и дружба без лишних заморочек", scores: { bokudere: 4, bakadere: 3 } },
+{ text: "Яркие эмоции, страсть и игра на нервах", scores: { sadodere: 4, masodere: 4, yangire: 3 } },
+{ text: "Чтобы близкие понимали, что за моей резкостью скрывается доброе сердце", scores: { tsundere: 4, tsunshun: 4 } }
+]
+}
+];
+let currentQuestion = 0;
+let maxReachedQuestion = 0;
+let selectedAnswers = [];
+function startQuiz() {
+currentQuestion = 0;
+maxReachedQuestion = 0;
+selectedAnswers = new Array(questions.length).fill(null);
+document.getElementById("start-screen").classList.add("hidden");
+document.getElementById("result-screen").classList.add("hidden");
+document.getElementById("quiz-screen").classList.remove("hidden");
+showQuestion();
+}
+function showQuestion() {
+const q = questions[currentQuestion];
+document.getElementById("q-counter").
+innerText = Вопрос ${currentQuestion + 1} из ${questions.length};
+document.getElementById("progress-bar").style.width = ${(currentQuestion / questions.length) * 100}%;
+document.getElementById("question-text").innerText = q.text;
+document.getElementById("prev-btn").disabled = (currentQuestion === 0);
+document.getElementById("next-btn").disabled = (currentQuestion >= maxReachedQuestion);
+const answersBox = document.getElementById("answers-box");
+answersBox.innerHTML = "";
+answersBox.scrollTop = 0;
+q.answers.forEach((ans, index) => {
+const btn = document.createElement("button");
+btn.className = "answer-btn";
+if (selectedAnswers[currentQuestion] === index) {
+btn.classList.add("selected");
+}
+btn.innerText = ans.text;
+btn.onclick = () => selectAnswer(index);
+answersBox.appendChild(btn);
+});
+}
+function selectAnswer(answerIndex) {
+selectedAnswers[currentQuestion] = answerIndex;
+if (currentQuestion + 1 > maxReachedQuestion) {
+maxReachedQuestion = currentQuestion + 1;
+}
+if (currentQuestion + 1 < questions.length) {
+currentQuestion++;
+showQuestion();
+} else {
+showResult();
+}
+}
+function goPrev() {
+if (currentQuestion > 0) {
+currentQuestion--;
+showQuestion();
+}
+}
+function goNext() {
+if (currentQuestion < maxReachedQuestion) {
+if (currentQuestion + 1 < questions.length) {
+currentQuestion++;
+showQuestion();
+} else {
+showResult();
+}
+}
+}
+function showResult() {
+document.getElementById("quiz-screen").classList.add("hidden");
+document.getElementById("result-screen").classList.remove("hidden");
+let userScores = {};
+for (let key in dereTypes) {
+userScores[key] = 0;
+}
+selectedAnswers.forEach((ansIndex, qIndex) => {
+if (ansIndex !== null) {
+const scores = questions[qIndex].answers[ansIndex].scores;
+for (let key in scores) {
+if (userScores[key] !== undefined) {
+userScores[key] += scores[key];
+}
+}
+}
+});
+const sorted = Object.keys(userScores)
+.map(key => ({ key: key, score: userScores[key] }))
+.sort((a, b) => b.score - a.score);
+const maxScore = sorted[0].score > 0 ? sorted[0].score : 1;
+const top3 = sorted.slice(0, 3);
+const winnerKey = top3[0].key;
+document.getElementById("main-dere").innerText = dereTypes[winnerKey].name;
+document.getElementById("dere-advice").innerText = dereTypes[winnerKey].advice;
+const medals = ["🥇 1.", "🥈 2.", "🥉 3."];
+const listEl = document.getElementById("top3-list");
+listEl.innerHTML = "";
+top3.forEach((item, index) => {
+const percent = Math.round((item.score / maxScore) * 100);
+const row = document.createElement("div");
+row.className = "top3-item";
+row.innerHTML = <span>${medals[index]} ${dereTypes[item.key].name}</span> <span class="top3-percent">(${percent}%)</span>;
+listEl.appendChild(row);
+});
+}
+function restartQuiz() {
+startQuiz();
+}
